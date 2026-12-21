@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <header class="masthead">
@@ -81,9 +81,11 @@
           <tbody id="rows"></tbody>
         </table>
         <div class="pager" aria-label="分頁">
+          <button id="first" type="button">第一頁</button>
           <button id="prev" type="button">上一頁</button>
           <span id="page-info"></span>
           <button id="next" type="button">下一頁</button>
+          <button id="last" type="button">最後一頁</button>
         </div>
       </div>
       <p id="empty" hidden>找不到符合條件的網版。</p>
@@ -148,6 +150,6 @@
 
   <script src="config.js?v=1"></script>
   <script src="layout.js?v=2"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

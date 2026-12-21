@@ -195,3 +195,10 @@ th{font-size:.95rem}
   .header-tools button,.header-tools #download{max-width:none;font-size:14px;padding:8px 2px}
 }
 .header-tools{padding:0}
+
+/* 分頁：第一頁／最後一頁 */
+@media(max-width:620px){
+  .pager{flex-wrap:wrap;gap:8px}
+  .pager #page-info{flex:0 0 100%;text-align:center;order:-1}
+  .pager button{flex:1 1 0;padding:10px 4px;white-space:nowrap}
+}

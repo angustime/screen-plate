@@ -219,6 +219,8 @@
     $('page-info').textContent = `${page} / ${pages} 頁`;
     $('prev').disabled = page === 1;
     $('next').disabled = page === pages;
+    $('first').disabled = page === 1;
+    $('last').disabled = page === pages;
     $('reset').disabled = !($('search').value || series || count);
     renderRows(results.slice(start, end));
   }
@@ -240,6 +242,8 @@
     filtersChanged();
     $('search').focus();
   });
+  $('first').addEventListener('click', () => { page = 1; render(); window.scrollTo({ top: 0 }); });
+  $('last').addEventListener('click', () => { page = Infinity; render(); window.scrollTo({ top: 0 }); });
   $('prev').addEventListener('click', () => { page -= 1; render(); window.scrollTo({ top: 0 }); });
   $('next').addEventListener('click', () => { page += 1; render(); window.scrollTo({ top: 0 }); });
 
