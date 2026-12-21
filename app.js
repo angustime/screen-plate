@@ -224,8 +224,16 @@
   }
 
   const filtersChanged = () => { page = 1; render(); };
-  $('search').addEventListener('input', filtersChanged);
-  document.querySelectorAll('.filter').forEach(f => f.addEventListener('change', filtersChanged));
+  // 上方搜尋和下方「版系列／名稱數」是兩種分開的查法，互不影響：
+  // 打字搜尋時把篩選改回「全部」；點篩選時把搜尋字清掉。
+  $('search').addEventListener('input', () => {
+    if ($('search').value.trim()) document.querySelectorAll('.filter input[value=""]').forEach(i => { i.checked = true; });
+    filtersChanged();
+  });
+  document.querySelectorAll('.filter').forEach(f => f.addEventListener('change', () => {
+    $('search').value = '';
+    filtersChanged();
+  }));
   $('reset').addEventListener('click', () => {
     $('search').value = '';
     document.querySelectorAll('.filter input[value=""]').forEach(i => { i.checked = true; });
