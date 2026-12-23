@@ -202,3 +202,14 @@ th{font-size:.95rem}
   .pager #page-info{flex:0 0 100%;text-align:center;order:-1}
   .pager button{flex:1 1 0;padding:10px 4px;white-space:nowrap}
 }
+
+/* ── 搜尋與「瀏覽現有字版」分成兩個獨立區塊 ── */
+.browse .hint{margin:4px 0 0}
+#search::-webkit-search-cancel-button{display:none}
+#search-clear{flex:none;background:none;border:0;padding:8px 0;color:#14685a;font-size:.95rem;font-weight:700}
+
+/* ── 帳號密碼視窗：系統網址 ── */
+.share-url{background:var(--wash);border:1px solid var(--line);border-radius:8px;padding:11px 13px;margin-bottom:14px;font-size:.92rem;color:#32524b}
+.share-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:6px}
+.share-row a{flex:1 1 230px;color:#096454;overflow-wrap:anywhere}
+.share-row button{background:#fff;border:1px solid #719a8d;color:#194a40;border-radius:7px;padding:8px 14px;font-weight:680}

@@ -221,7 +221,8 @@
     $('next').disabled = page === pages;
     $('first').disabled = page === 1;
     $('last').disabled = page === pages;
-    $('reset').disabled = !($('search').value || series || count);
+    $('reset').disabled = !(series || count);
+    $('search-clear').hidden = !$('search').value;
     renderRows(results.slice(start, end));
   }
 
@@ -236,11 +237,14 @@
     $('search').value = '';
     filtersChanged();
   }));
-  $('reset').addEventListener('click', () => {
+  $('search-clear').addEventListener('click', () => {
     $('search').value = '';
-    document.querySelectorAll('.filter input[value=""]').forEach(i => { i.checked = true; });
     filtersChanged();
     $('search').focus();
+  });
+  $('reset').addEventListener('click', () => {
+    document.querySelectorAll('.filter input[value=""]').forEach(i => { i.checked = true; });
+    filtersChanged();
   });
   $('first').addEventListener('click', () => { page = 1; render(); window.scrollTo({ top: 0 }); });
   $('last').addEventListener('click', () => { page = Infinity; render(); window.scrollTo({ top: 0 }); });
@@ -512,6 +516,18 @@
     } catch (problem) {
       $('accounts-list').textContent = problem.message;
     }
+  });
+  $('copy-link').addEventListener('click', async () => {
+    const button = $('copy-link');
+    try {
+      await navigator.clipboard.writeText($('share-link').href);
+      button.textContent = '已複製';
+    } catch (e) {
+      // 瀏覽器不允許自動複製時，改為選取網址讓使用者自行複製
+      getSelection().selectAllChildren($('share-link'));
+      button.textContent = '請長按複製';
+    }
+    setTimeout(() => { button.textContent = '複製網址'; }, 2000);
   });
   $('accounts-close').addEventListener('click', () => accountsDialog.close());
 

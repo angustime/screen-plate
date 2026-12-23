@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <header class="masthead">
@@ -42,12 +42,17 @@
   </main>
 
   <main id="app-view" hidden>
-    <section class="controls" aria-label="查詢條件">
+    <section class="controls" aria-label="搜尋">
       <label for="search" class="search-label">搜尋編號或名稱</label>
       <div class="search-box">
         <span class="search-icon" aria-hidden="true"></span>
         <input id="search" type="search" placeholder="例如 960、愛渡假" autocomplete="off">
+        <button id="search-clear" type="button" hidden>清除</button>
       </div>
+    </section>
+    <section class="controls browse" aria-labelledby="browse-title">
+      <h2 id="browse-title">瀏覽現有字版</h2>
+      <p class="hint">依系列、名稱數列出現有字版。這是獨立功能，不會和上方的搜尋一起套用。</p>
       <div class="filter-bar">
         <fieldset class="filter">
           <legend>系列</legend>
@@ -64,7 +69,7 @@
           <label><input type="radio" name="count" value="3"><span>3 個</span></label>
         </fieldset>
         <div class="filter-actions">
-          <button id="reset" type="button">清除條件</button>
+          <button id="reset" type="button">顯示全部</button>
           <button id="open-new" type="button" hidden>新增網版</button>
         </div>
       </div>
@@ -125,6 +130,13 @@
     <div class="accounts-box">
       <h2>帳號密碼管理</h2>
       <p class="hint">每個角色一組密碼，且各組不可相同。更改密碼後，使用舊密碼登入的裝置會被登出；移除管理員會立即登出該管理員。</p>
+      <div class="share-url">
+        <strong>系統網址（分享用）</strong>
+        <div class="share-row">
+          <a id="share-link" href="https://angustime.github.io/screen-plate/" target="_blank" rel="noopener">https://angustime.github.io/screen-plate/</a>
+          <button id="copy-link" type="button">複製網址</button>
+        </div>
+      </div>
       <button id="toggle-pw" type="button" class="toggle-pw">顯示密碼</button>
       <div id="accounts-list"></div>
       <p id="accounts-error" role="alert" hidden></p>
@@ -150,6 +162,6 @@
 
   <script src="config.js?v=1"></script>
   <script src="layout.js?v=2"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
