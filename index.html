@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <header class="masthead">
@@ -51,8 +51,13 @@
       </div>
     </section>
     <section class="controls browse" aria-labelledby="browse-title">
-      <h2 id="browse-title">瀏覽現有字版</h2>
-      <p class="hint">依系列、名稱數列出現有字版。這是獨立功能，不會和上方的搜尋一起套用。</p>
+      <div class="browse-head">
+        <h2 id="browse-title">瀏覽現有字版</h2>
+        <div class="filter-actions">
+          <button id="reset" type="button">顯示全部</button>
+          <button id="open-new" type="button" hidden>新增網版</button>
+        </div>
+      </div>
       <div class="filter-bar">
         <fieldset class="filter">
           <legend>系列</legend>
@@ -68,10 +73,6 @@
           <label><input type="radio" name="count" value="2"><span>2 個</span></label>
           <label><input type="radio" name="count" value="3"><span>3 個</span></label>
         </fieldset>
-        <div class="filter-actions">
-          <button id="reset" type="button">顯示全部</button>
-          <button id="open-new" type="button" hidden>新增網版</button>
-        </div>
       </div>
     </section>
     <p class="feedback" id="feedback" role="status" hidden></p>
