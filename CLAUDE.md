@@ -7,7 +7,7 @@
 
 ## 工作規矩
 1. 開工先執行 `node scripts/check-latest.mjs`，用提交紀錄比較本機、GitHub、G 槽（不看檔案日期）。✅ 才開工；GitHub 較新且本機沒有未提交的修改 → `git pull --ff-only`，再執行 `node scripts/backup.mjs` 補 G 槽；本機較新 → 執行備份腳本補上；G 槽較新、兩邊分岔、有未提交的修改或連不上 → 停下來問使用者，不要自行覆蓋。接著讀 `WORKLOG.md` 最上面的「目前進度」。
-2. 收工：測試 → 更新 `WORKLOG.md` → 需要時更新開發總覽 → 檢查沒有不能公開的內容 → git commit → 執行 `node scripts/backup.mjs`，一次更新 GitHub 和 G 槽（完整快照，不會自動刪除，超過 20 份只提醒）→ Google 雲端硬碟顯示同步完成才能關機 → 回報。其中一邊失敗時另一邊照做，並明說哪邊沒完成。
+2. 收工：測試 → 更新 `WORKLOG.md` → 需要時更新開發總覽 → 檢查沒有不能公開的內容 → git commit → 執行 `node scripts/backup.mjs`，一次更新 GitHub 和 G 槽（完整快照，只保留最新 5 份，更舊的自動清掉）→ Google 雲端硬碟顯示同步完成才能關機 → 回報。其中一邊失敗時另一邊照做，並明說哪邊沒完成。
 3. 備份位置只有 GitHub 和 G 槽，共用規則見 G 槽 `AI_Projects_Backup\新專案開發規則.md`。
 4. 新增或更換網站、工具、軟體、服務時，同時更新 G 槽 `AI_Projects_Backup\我的開發專案總覽.xlsx` 的「網版查詢」工作頁：只改這一頁、不寫密碼、保留原格式；Excel 開著時不寫；改完重新打開檢查，並說明改了哪幾格。
 5. 只維護 `WORKLOG.md` 一份日誌。不隨意新增套件、功能或刪除檔案，不確定先問。

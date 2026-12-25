@@ -4,7 +4,7 @@
 // 規則：G:\我的雲端硬碟\AI_Projects_Backup\新專案開發規則.md（備份位置只有 GitHub 和 G 槽）
 //
 // G 槽結構：AI_Projects_Backup\網版編號查詢_screen-plate\
-//   snapshots\*.zip   每次收工一份，解壓縮就是完整專案；不會自動刪除，超過 20 份會提醒
+//   snapshots\*.zip   每次收工一份，解壓縮就是完整專案；只保留最新 5 份，更舊的自動清掉
 //   latest.json       最後一次備份的提交編號、快照檔名和雜湊（開工檢查會讀）
 //   最新版.txt        同上，給人看的
 //   backup-log.txt    每次備份一行
@@ -23,7 +23,7 @@ const NAME = '網版編號查詢_screen-plate'; // G 槽資料夾名稱
 const REMOTE = 'origin'; // GitHub remote 名稱
 const EXCLUDE = ['node_modules']; // 可以重新產生的東西
 const SECRET_FILES = []; // 機密檔：不放進快照，存在時會提醒
-const SNAPSHOT_REMIND = 20;
+const KEEP = 5; // G 槽保留幾份快照
 const BOM = '\uFEFF'; // 讓 Windows 記事本正確顯示中文
 
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, {
@@ -141,8 +141,14 @@ function saveSnapshot() {
     writeFileSync(join(base, '最新版.txt'), `${BOM}時間：${human}\r\n電腦：${hostname()}\r\n目前分支：${branch}\r\nHEAD：${short}\r\n分支：${branches}\r\n未提交變更：${dirty ? '有' : '無'}\r\nGitHub 推送：${pushed}\r\n快照：${zipName}\r\n還原方式：解壓縮快照就是完整專案（含 .git）\r\n`);
     appendFileSync(join(base, 'backup-log.txt'), `${stamp}  computer=${hostname()}  branch=${branch}  HEAD=${short}  dirty=${dirty}  push=${pushed}  snapshot=${zipName} (${Math.round(bytes / 1024)}KB)  sha256=${sha}\n`);
     console.log(`✓ G 槽：${zipName}（${Math.round(bytes / 1024)} KB，複製後核對相符）`);
-    const count = readdirSync(snaps).filter((f) => f.endsWith('.zip')).length;
-    if (count > SNAPSHOT_REMIND) console.log(`⚠ G 槽快照已有 ${count} 份，超過 ${SNAPSHOT_REMIND} 份。要不要清理由使用者決定，腳本不會刪除。`);
+    // 只留最新 KEEP 份。走到這裡代表新快照已核對成功；刪掉的檔案會進 Google 雲端硬碟的垃圾桶
+    const old = readdirSync(snaps).filter((f) => f.startsWith(`${NAME}_`) && /_\d{8}_\d{6}(_[0-9a-f]+)?\.zip$/.test(f) && f !== zipName).sort().reverse().slice(KEEP - 1);
+    try {
+      for (const f of old) rmSync(join(snaps, f));
+      if (old.length) console.log(`✓ 快照只留最新 ${KEEP} 份，已清掉 ${old.length} 份舊的`);
+    } catch (e) {
+      console.log(`⚠ 舊快照沒有清完：${e.message}（新快照已存好）`);
+    }
   } finally {
     rmSync(tmpZip, { force: true });
   }
